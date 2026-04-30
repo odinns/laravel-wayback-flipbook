@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0 - 2026-04-30
+
+### Added
+
+- Add `wayback:flipbook:export` to build MP4 files from an existing manifest and PNG frames.
+- Add ffmpeg encoding with manifest-order frame input, overwrite protection, configurable FPS, and temp-file cleanup.
+- Add command progress output for capture fetching, frame rendering, manifest writing, and MP4 export.
+
+### Changed
+
+- Use raw Wayback replay URLs by default so screenshots do not include the Wayback banner.
+- Read screenshot viewport, timeout, and Wayback delay defaults from package config, with command options still overriding config per run.
+- Document MP4 export as explicit post-processing and warn about full-page captures with mixed frame heights.
+
 ## 1.0.1 - 2026-04-30
 
 ### Fixed

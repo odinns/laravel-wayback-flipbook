@@ -32,7 +32,7 @@ it('orders frames oldest first by default and records manifest details', functio
     expect(array_column($manifest->toArray()['frames'], 'timestamp'))->toBe(['20200101000000', '20210101000000'])
         ->and($manifest->toArray()['direction'])->toBe('oldest-first')
         ->and($manifest->toArray()['frames'][0]['index'])->toBe(1)
-        ->and($manifest->toArray()['frames'][0]['replay_url'])->toBe('https://web.archive.org/web/20200101000000/https://example.com/page')
+        ->and($manifest->toArray()['frames'][0]['replay_url'])->toBe('https://web.archive.org/web/20200101000000id_/https://example.com/page')
         ->and($manifest->toArray()['frames'][0]['screenshot_path'])->toEndWith('/frames/0001-20200101000000.png');
 });
 

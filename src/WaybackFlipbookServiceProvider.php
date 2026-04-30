@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace Odinns\LaravelWaybackFlipbook;
 
 use Illuminate\Support\ServiceProvider;
+use Odinns\LaravelWaybackFlipbook\Commands\ExportFlipbookVideoCommand;
 use Odinns\LaravelWaybackFlipbook\Commands\FlipbookWaybackCommand;
 use Odinns\LaravelWaybackFlipbook\Contracts\ScreenshotRenderer;
+use Odinns\LaravelWaybackFlipbook\Contracts\VideoEncoder;
 
 final class WaybackFlipbookServiceProvider extends ServiceProvider
 {
@@ -18,7 +20,9 @@ final class WaybackFlipbookServiceProvider extends ServiceProvider
         $this->app->singleton(FrameSampler::class);
         $this->app->singleton(FramePathBuilder::class);
         $this->app->singleton(ScreenshotRenderer::class, PlaywrightScreenshotRenderer::class);
+        $this->app->singleton(VideoEncoder::class, FfmpegVideoEncoder::class);
         $this->app->singleton(FlipbookBuilder::class);
+        $this->app->singleton(FlipbookVideoExporter::class);
     }
 
     public function boot(): void
@@ -29,6 +33,7 @@ final class WaybackFlipbookServiceProvider extends ServiceProvider
 
         if ($this->app->runningInConsole()) {
             $this->commands([
+                ExportFlipbookVideoCommand::class,
                 FlipbookWaybackCommand::class,
             ]);
         }

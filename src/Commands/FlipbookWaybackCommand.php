@@ -26,11 +26,11 @@ final class FlipbookWaybackCommand extends Command
         {--sample=first-per-year : all, first-per-day, first-per-month, first-per-year, unique-digest, latest-per-url}
         {--direction=oldest-first : oldest-first or newest-first}
         {--limit= : Maximum CDX captures to fetch}
-        {--delay-ms=2000 : Delay between Wayback requests in milliseconds}
+        {--delay-ms= : Delay between Wayback requests in milliseconds}
         {--output= : Output directory}
-        {--viewport=1280x900 : Screenshot viewport}
+        {--viewport= : Screenshot viewport}
         {--full-page : Capture full-page screenshots}
-        {--timeout=60 : CDX and screenshot timeout in seconds}
+        {--timeout= : CDX and screenshot timeout in seconds}
         {--dry-run : Print planned frames without screenshots}
         {--json : Print manifest JSON}
         {--force : Allow unbounded all-frame runs}';
@@ -75,9 +75,9 @@ final class FlipbookWaybackCommand extends Command
             throw new InvalidArgumentException('Flipbook URL must include http:// or https://.');
         }
 
-        $timeout = (int) $this->option('timeout');
+        $timeout = $this->intOption('timeout', 'wayback-flipbook.timeout');
         $settings = ScreenshotSettings::fromViewport(
-            (string) $this->option('viewport'),
+            $this->stringOption('viewport', 'wayback-flipbook.viewport'),
             $timeout,
             (bool) $this->option('full-page'),
         );
@@ -93,10 +93,18 @@ final class FlipbookWaybackCommand extends Command
             status: $this->nullableInt($this->option('status')),
             mime: $this->nullableString($this->option('mime')),
             limit: $this->nullableInt($this->option('limit')),
-            delayMs: (int) $this->option('delay-ms'),
+            delayMs: $this->intOption('delay-ms', 'wayback-flipbook.delay_ms'),
             dryRun: (bool) $this->option('dry-run'),
             force: (bool) $this->option('force'),
+            onProgress: (bool) $this->option('json') ? null : $this->progress(...),
         );
+    }
+
+    private function progress(string $message): null
+    {
+        $this->line($message);
+
+        return null;
     }
 
     private function guardBoundedRun(FlipbookRequest $request): void
@@ -133,5 +141,31 @@ final class FlipbookWaybackCommand extends Command
         }
 
         return (int) $value;
+    }
+
+    private function stringOption(string $option, string $configKey): string
+    {
+        $value = $this->option($option);
+        $value = is_string($value) ? trim($value) : '';
+
+        if ($value !== '') {
+            return $value;
+        }
+
+        $configured = config($configKey);
+
+        return is_string($configured) ? $configured : '';
+    }
+
+    private function intOption(string $option, string $configKey): int
+    {
+        $value = $this->option($option);
+        $value = is_string($value) ? trim($value) : $value;
+
+        if ($value !== null && $value !== '') {
+            return (int) $value;
+        }
+
+        return (int) config($configKey);
     }
 }
