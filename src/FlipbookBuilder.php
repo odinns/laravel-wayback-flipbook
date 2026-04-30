@@ -36,10 +36,12 @@ final readonly class FlipbookBuilder
                 statuses: $request->status === null ? [] : [$request->status],
                 mimeTypes: $request->mime === null ? [] : [$request->mime],
                 limit: $request->limit,
+                pageLimit: $request->limit === null ? null : 1,
             ),
             new WaybackOptions(
                 timeout: $request->settings->timeout,
                 delayMs: $request->delayMs,
+                userAgent: (string) config('wayback-machine.user_agent'),
                 force: $request->force,
                 dryRun: $request->dryRun,
                 selection: 'all',

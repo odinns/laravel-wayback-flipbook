@@ -49,6 +49,28 @@ it('queries the exact page target', function (): void {
     });
 });
 
+it('keeps limited runs to one CDX page', function (): void {
+    Http::fake([
+        'web.archive.org/cdx/search/cdx*' => Http::response([
+            ['timestamp', 'original', 'statuscode', 'mimetype', 'digest', 'length'],
+            ['20200101000000', 'https://example.com/page', '200', 'text/html', 'A', '10'],
+            [],
+            ['resume-key'],
+        ]),
+    ]);
+
+    $exitCode = Artisan::call('wayback:flipbook', [
+        'url' => 'https://example.com/page',
+        '--sample' => 'all',
+        '--limit' => 1,
+        '--dry-run' => true,
+        '--delay-ms' => 0,
+    ]);
+
+    expect($exitCode)->toBe(0);
+    Http::assertSentCount(1);
+});
+
 it('reverses frame order when newest-first is requested', function (): void {
     Http::fake([
         'web.archive.org/cdx/search/cdx*' => Http::response([

@@ -1,0 +1,12 @@
+laravel: '@testbench'
+
+providers:
+  - Odinns\LaravelWaybackMachine\WaybackMachineServiceProvider
+  - Odinns\LaravelWaybackFlipbook\WaybackFlipbookServiceProvider
+
+workbench:
+  start: '/'
+  install: true
+  health: false
+  discovers:
+    commands: true

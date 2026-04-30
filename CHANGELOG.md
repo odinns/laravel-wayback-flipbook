@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 - 2026-04-30
+
+### Fixed
+
+- Use the configured Wayback Machine user agent for real CDX requests.
+- Keep limited flipbook runs to one bounded CDX page.
+- Add Testbench CLI configuration so the command can be run from the package repo.
+
 ## 1.0.0 - 2026-04-30
 
 Initial stable release.
